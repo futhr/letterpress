@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@shopify/liquid-html-parser':
-        specifier: 2.10.2
-        version: 2.10.2
+        specifier: 2.12.3
+        version: 2.12.3
       '@shopify/prettier-plugin-liquid':
         specifier: 1.11.2
         version: 1.11.2(prettier@3.10.2)
@@ -291,8 +291,8 @@ importers:
         specifier: ^6.0.0
         version: 6.44.2
       '@shopify/liquid-html-parser':
-        specifier: 2.10.2
-        version: 2.10.2
+        specifier: 2.12.3
+        version: 2.12.3
 
   npm/svelte:
     dependencies:
@@ -796,8 +796,8 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@shopify/liquid-html-parser@2.10.2':
-    resolution: {integrity: sha512-/qBtTT3tbzSFgFVMNTPhX2pPN14ShMSYTu9nzkCB1vorjNvm1G9mvgYW9jKod0mrki+TUVfMYi5d1H+QKrLnCA==}
+  '@shopify/liquid-html-parser@2.12.3':
+    resolution: {integrity: sha512-uW0L1X3HJPCWTI/9aexbXs14raMuBFyrXoCdree2ytybqs5vuqmQ8mNDzCLMuWkiJrbOLwQR6aXnPhBmQcBuOQ==}
 
   '@shopify/prettier-plugin-liquid@1.11.2':
     resolution: {integrity: sha512-KTWczMeDBHSOl7eJY1pCrCJ7x5xj4o/F7212J2mOrzB6BmbjtvroARVhPgBgQ7lWF+GqSxva+uLOwR4kd4UFXg==}
@@ -2607,13 +2607,13 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@shopify/liquid-html-parser@2.10.2':
+  '@shopify/liquid-html-parser@2.12.3':
     dependencies:
       line-column: 1.0.2
 
   '@shopify/prettier-plugin-liquid@1.11.2(prettier@3.10.2)':
     dependencies:
-      '@shopify/liquid-html-parser': 2.10.2
+      '@shopify/liquid-html-parser': 2.12.3
       html-styles: 1.0.0
       prettier: 3.10.2
 
