@@ -65,10 +65,44 @@ defmodule Letterpress.MixProject do
 
   defp aliases do
     [
+      "deps.get": ["deps.get", &patch_quality_tools/1],
+      "deps.update": ["deps.update", &patch_quality_tools/1],
       setup: ["deps.get", "cmd pnpm install", "cmd pnpm build:compiler"],
       bench: ["run bench/run.exs"],
       "bench.smoke": ["run bench/run.exs --smoke"]
     ]
+  end
+
+  defp patch_quality_tools(_args) do
+    patched =
+      for patch <- Path.wildcard(Path.join(__DIR__, "scripts/dependency-patches/*.patch")),
+          dependency = Path.basename(patch, ".patch"),
+          path = Path.join(Mix.Project.deps_path(), dependency),
+          File.dir?(path) and apply_quality_patch(patch, path),
+          do: dependency
+
+    if patched != [], do: Mix.Task.run("deps.clean", ["--build" | patched])
+  end
+
+  defp apply_quality_patch(patch, path) do
+    args = ["--fuzz=0", "-p1", "-i", patch]
+    opts = [cd: path, stderr_to_stdout: true]
+
+    case System.cmd("patch", ["--dry-run", "--reverse", "--force" | args], opts) do
+      {_, 0} ->
+        false
+
+      _ ->
+        forward = ["--forward", "--batch" | args]
+
+        with {_, 0} <- System.cmd("patch", ["--dry-run" | forward], opts),
+             {_, 0} <- System.cmd("patch", forward, opts) do
+          Mix.shell().info("Applied #{Path.basename(patch)}")
+          true
+        else
+          {output, _} -> Mix.raise("Could not apply #{Path.basename(patch)}\n#{output}")
+        end
+    end
   end
 
   defp dialyzer do
