@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@shopify/liquid-html-parser": "2.10.2",
-    "@shopify/prettier-plugin-liquid": "1.11.2",
+    "@shopify/prettier-plugin-liquid": "1.11.8",
     "mjml": "5.4.1",
     "mjml-core": "5.4.1",
     "mjml-preset-core": "5.4.1",
