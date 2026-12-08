@@ -37,7 +37,7 @@
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/mjml": "^5.4.2",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
