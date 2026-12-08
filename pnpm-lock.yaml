@@ -162,6 +162,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  js-beautify>glob: ^14.0.6
+  mjml-cli>glob: ^14.0.6
+  mjml-cli>minimatch: ^11.0.8
+  editorconfig>minimatch: ^11.0.8
+
 importers:
 
   .:
@@ -189,8 +195,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@biomejs/biome':
-        specifier: ^2.6.10
-        version: 2.6.10
+        specifier: 2.5.15
+        version: 2.5.15
       '@codemirror/autocomplete':
         specifier: ^6.20.4
         version: 6.20.4
@@ -371,71 +377,59 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@biomejs/biome@2.6.10':
-    resolution: {integrity: sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==}
+  '@biomejs/biome@2.5.15':
+    resolution: {integrity: sha512-WZTW4slm/pdkh92K6t/3aEN++44JD1PQ7squ7RCMLI1flHGl43DVOIGXvCjHiZgBMO1V4uYxoFNtqrIA4qGuIQ==}
     engines: {node: '>=14.21.3'}
     hasBin: true
 
-  '@biomejs/cli-android-arm64@2.6.10':
-    resolution: {integrity: sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==}
-    engines: {node: '>=14.21.3'}
-    cpu: [arm64]
-    os: [android]
-
-  '@biomejs/cli-android-x64@2.6.10':
-    resolution: {integrity: sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==}
-    engines: {node: '>=14.21.3'}
-    cpu: [x64]
-    os: [android]
-
-  '@biomejs/cli-darwin-arm64@2.6.10':
-    resolution: {integrity: sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==}
+  '@biomejs/cli-darwin-arm64@2.5.15':
+    resolution: {integrity: sha512-BZVzFhJ/mUvTLMYbc9x6el0o2Uv5zP7bACYyhFb6fSc1giroXm7PL0a5KqMJ9F+/BnkYRjagD/ROSDVOZ6eapg==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [darwin]
 
-  '@biomejs/cli-darwin-x64@2.6.10':
-    resolution: {integrity: sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==}
+  '@biomejs/cli-darwin-x64@2.5.15':
+    resolution: {integrity: sha512-V5Kw63V+fVGNFhFrizDxMbGXAzZCh8kYzJpy3GI6gTapWDg7bZK9oYC9CbVgQSEdTnupz0U5Efz8Ev+5vdBBXw==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [darwin]
 
-  '@biomejs/cli-linux-arm64-musl@2.6.10':
-    resolution: {integrity: sha512-7FQYizRztwR3EKHB5KvT5EsFaql3QRjebOzI7yM896Kt5dVa+bYNqK8wEXWD/sSaQr0p9Acj60w10Dw47OSb/g==}
+  '@biomejs/cli-linux-arm64-musl@2.5.15':
+    resolution: {integrity: sha512-tGzZUTcJCV7tj5Adh/Gn6nR4MycqA3iohq2LEcrarAgRBkU0h0OKd2UzCRkOsOYOuUGaUJb4YmqRqyy2feGGSw==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@biomejs/cli-linux-arm64@2.6.10':
-    resolution: {integrity: sha512-mgdDObU9esnB4LHDTeHW5rNY97L0cnSBhgz3aVn3xN452kOUJ8aDfEDVdYxzrEL43ifkPFG8IYXvrJS93z9VlQ==}
+  '@biomejs/cli-linux-arm64@2.5.15':
+    resolution: {integrity: sha512-XaG7P7eeSLYETD3K9grfB0mQmpLQZjygdbsxekWBJAg4am79fGAtRpfRyNnTvXB2fZFNnJZG3nXm7HBat0+VUw==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@biomejs/cli-linux-x64-musl@2.6.10':
-    resolution: {integrity: sha512-stw0eamOkE2DJc3WwuC1KEBo9PGPmE6TJf/1ZHNXfR7JWYgspfRA9WimmFG1Nua2QWQP9+t2znkJfRFKamDLGw==}
+  '@biomejs/cli-linux-x64-musl@2.5.15':
+    resolution: {integrity: sha512-IlxUcyxilVGPsE008x13pWdkTbU3nQpP2i9b5UrbOYj6goBkKsRX1XB7yJLcV+O1H9LBchIIm4adOaVLZBX0ZQ==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@biomejs/cli-linux-x64@2.6.10':
-    resolution: {integrity: sha512-GcVJ9SJjWBMQUgwn+VQwEzN5mlKk/XQRlK+Bunu25FohZOtr9wtygIKQSS+9ChWoauUbN/4Y/nFTltng5XghRA==}
+  '@biomejs/cli-linux-x64@2.5.15':
+    resolution: {integrity: sha512-xE4iEW/3LqlYj9GFgGrFsFSH51dEEpUbYWBfeOv0q87WkUDxK2o/HhreSb7qMJqck70RVM6Lg96hgedcAYcOkA==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@biomejs/cli-win32-arm64@2.6.10':
-    resolution: {integrity: sha512-Fmv2JxQbQRmx7qSMFZslzzcQVbQq4wo6wfXmql0w8AP6oa5EFPDDuh131kiGMjdmeXyxpc5l1JGhWT+tEOqgsQ==}
+  '@biomejs/cli-win32-arm64@2.5.15':
+    resolution: {integrity: sha512-2kPKzhNlm8C+Ru3GcO0Me2ODkCBLrVOUNuyi84RJyWDVKAA4+Kjj3jMjL938lF6BRfvltC4vB2nPY9SvN51Ovg==}
     engines: {node: '>=14.21.3'}
     cpu: [arm64]
     os: [win32]
 
-  '@biomejs/cli-win32-x64@2.6.10':
-    resolution: {integrity: sha512-JxmB7xWbMJxYhuEh/3E3GuVyp0aU1Yzw2RZDF6IstobKAlpXvh3FjBx1F6g66sETvqPuBzE6l2CNGWdptIILPA==}
+  '@biomejs/cli-win32-x64@2.5.15':
+    resolution: {integrity: sha512-yAzh4UqEImV6Hcy0zjUqNfJAsUhoD64FBQCdTG8Md/Z2wQeVP/ZmJ3XRYAs1g8J9fjTFyl2fCtc5FB5til47+g==}
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
@@ -641,6 +635,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@isaacs/nonrecursive-glob-match@1.1.0':
+    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1274,8 +1271,8 @@ packages:
     resolution: {integrity: sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==}
     engines: {node: 6.* || 8.* || >= 10.*}
 
-  glob@13.0.7:
-    resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
+  glob@14.0.8:
+    resolution: {integrity: sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==}
     engines: {node: 18 || 20 || >=22}
 
   happy-dom@21.0.4:
@@ -1522,9 +1519,9 @@ packages:
     engines: {node: '>=4.0.0'}
     hasBin: true
 
-  minimatch@10.2.6:
-    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
-    engines: {node: 18 || 20 || >=22}
+  minimatch@11.0.11:
+    resolution: {integrity: sha512-GGZfWn3zoRfFgA8C/jQuw2NYC9NRF8T9NpQARab2t1QDZg5zTnfOMtq/1RzIVv0/L5AAdtEZOguGVfQYCws6bQ==}
+    engines: {node: 20 || >=22}
 
   minipass@7.1.3:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
@@ -1696,8 +1693,8 @@ packages:
   parse5@7.3.0:
     resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
 
-  path-scurry@2.0.2:
-    resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
+  path-scurry@3.0.3:
+    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
     engines: {node: 18 || 20 || >=22}
 
   picocolors@1.1.1:
@@ -2276,47 +2273,39 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@biomejs/biome@2.6.10':
+  '@biomejs/biome@2.5.15':
     optionalDependencies:
-      '@biomejs/cli-android-arm64': 2.6.10
-      '@biomejs/cli-android-x64': 2.6.10
-      '@biomejs/cli-darwin-arm64': 2.6.10
-      '@biomejs/cli-darwin-x64': 2.6.10
-      '@biomejs/cli-linux-arm64': 2.6.10
-      '@biomejs/cli-linux-arm64-musl': 2.6.10
-      '@biomejs/cli-linux-x64': 2.6.10
-      '@biomejs/cli-linux-x64-musl': 2.6.10
-      '@biomejs/cli-win32-arm64': 2.6.10
-      '@biomejs/cli-win32-x64': 2.6.10
+      '@biomejs/cli-darwin-arm64': 2.5.15
+      '@biomejs/cli-darwin-x64': 2.5.15
+      '@biomejs/cli-linux-arm64': 2.5.15
+      '@biomejs/cli-linux-arm64-musl': 2.5.15
+      '@biomejs/cli-linux-x64': 2.5.15
+      '@biomejs/cli-linux-x64-musl': 2.5.15
+      '@biomejs/cli-win32-arm64': 2.5.15
+      '@biomejs/cli-win32-x64': 2.5.15
 
-  '@biomejs/cli-android-arm64@2.6.10':
+  '@biomejs/cli-darwin-arm64@2.5.15':
     optional: true
 
-  '@biomejs/cli-android-x64@2.6.10':
+  '@biomejs/cli-darwin-x64@2.5.15':
     optional: true
 
-  '@biomejs/cli-darwin-arm64@2.6.10':
+  '@biomejs/cli-linux-arm64-musl@2.5.15':
     optional: true
 
-  '@biomejs/cli-darwin-x64@2.6.10':
+  '@biomejs/cli-linux-arm64@2.5.15':
     optional: true
 
-  '@biomejs/cli-linux-arm64-musl@2.6.10':
+  '@biomejs/cli-linux-x64-musl@2.5.15':
     optional: true
 
-  '@biomejs/cli-linux-arm64@2.6.10':
+  '@biomejs/cli-linux-x64@2.5.15':
     optional: true
 
-  '@biomejs/cli-linux-x64-musl@2.6.10':
+  '@biomejs/cli-win32-arm64@2.5.15':
     optional: true
 
-  '@biomejs/cli-linux-x64@2.6.10':
-    optional: true
-
-  '@biomejs/cli-win32-arm64@2.6.10':
-    optional: true
-
-  '@biomejs/cli-win32-x64@2.6.10':
+  '@biomejs/cli-win32-x64@2.5.15':
     optional: true
 
   '@braidai/lang@1.1.2': {}
@@ -2493,6 +2482,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -3019,7 +3010,7 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
-      minimatch: 10.2.6
+      minimatch: 11.0.11
       semver: 7.8.6
 
   electron-to-chromium@1.5.502: {}
@@ -3109,11 +3100,11 @@ snapshots:
 
   get-caller-file@2.0.5: {}
 
-  glob@13.0.7:
+  glob@14.0.8:
     dependencies:
-      minimatch: 10.2.6
+      minimatch: 11.0.11
       minipass: 7.1.3
-      path-scurry: 2.0.2
+      path-scurry: 3.0.3
 
   happy-dom@21.0.4:
     dependencies:
@@ -3199,7 +3190,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 3.0.2
-      glob: 13.0.7
+      glob: 14.0.8
       js-cookie: 3.0.8
       nopt: 10.0.1
 
@@ -3327,8 +3318,9 @@ snapshots:
 
   mime@2.6.0: {}
 
-  minimatch@10.2.6:
+  minimatch@11.0.11:
     dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.4
 
   minipass@7.1.3: {}
@@ -3393,9 +3385,9 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.17
       chokidar: 4.0.3
-      glob: 13.0.7
+      glob: 14.0.8
       lodash: 4.18.1
-      minimatch: 10.2.6
+      minimatch: 11.0.11
       mjml-core: 5.4.1(svgo@4.1.0)(typescript@6.0.3)
       mjml-parser-xml: 5.4.1
       mjml-preset-core: 5.4.1(svgo@4.1.0)(typescript@6.0.3)
@@ -3860,7 +3852,7 @@ snapshots:
     dependencies:
       entities: 6.0.1
 
-  path-scurry@2.0.2:
+  path-scurry@3.0.3:
     dependencies:
       lru-cache: 11.5.4
       minipass: 7.1.3

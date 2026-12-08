@@ -4,6 +4,13 @@ packages:
 allowBuilds:
   esbuild: true
 
+overrides:
+  # The MJML toolchain still selects glob 13 and minimatch 10.
+  js-beautify>glob: ^14.0.6
+  mjml-cli>glob: ^14.0.6
+  mjml-cli>minimatch: ^11.0.8
+  editorconfig>minimatch: ^11.0.8
+
 auditConfig:
   ignoreGhsas:
     - GHSA-gcqx-w48m-w2h4

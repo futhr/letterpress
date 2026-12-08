@@ -29,14 +29,17 @@ defmodule Letterpress.Renderer.ForTag do
         }
 
   @enforce_keys [:loc, :enumerable, :variable, :reversed, :parameters, :body, :else_body]
-  defstruct [:loc, :enumerable, :variable, :reversed, :parameters, :body, :else_body]
+  defstruct @enforce_keys
 
   @doc false
   @impl Solid.Tag
   def parse("for", loc, context) do
     case SolidForTag.parse("for", loc, context) do
-      {:ok, tag, context} -> {:ok, struct!(__MODULE__, Map.from_struct(tag)), context}
-      error -> error
+      {:ok, tag, context} ->
+        {:ok, struct!(__MODULE__, Map.take(tag, @enforce_keys)), context}
+
+      error ->
+        error
     end
   end
 
