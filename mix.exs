@@ -74,11 +74,14 @@ defmodule Letterpress.MixProject do
   end
 
   defp patch_quality_tools(_args) do
+    build_root = Mix.Project.build_path() |> Path.dirname()
+
     patched =
       for patch <- Path.wildcard(Path.join(__DIR__, "scripts/dependency-patches/*.patch")),
           dependency = Path.basename(patch, ".patch"),
           path = Path.join(Mix.Project.deps_path(), dependency),
           File.dir?(path) and apply_quality_patch(patch, path),
+          Path.wildcard(Path.join([build_root, "*", "lib", dependency])) != [],
           do: dependency
 
     if patched != [], do: Mix.Task.run("deps.clean", ["--build" | patched])
