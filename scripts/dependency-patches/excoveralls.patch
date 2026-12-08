@@ -42,10 +42,12 @@ diff --git a/lib/excoveralls/semaphore.ex b/lib/excoveralls/semaphore.ex
 index 024c1721..9e8156b0 100644
 --- a/lib/excoveralls/semaphore.ex
 +++ b/lib/excoveralls/semaphore.ex
-@@ -47,6 +47,5 @@ defmodule ExCoveralls.Semaphore do
+@@ -47,8 +47,7 @@ defmodule ExCoveralls.Semaphore do
    defp get_message! do
      case System.cmd("git", ["log", "-1", "--pretty=format:%s"]) do
        {message, _} -> message
 -      _ -> "[no commit message]"
      end
    end
+
+   defp get_sha do
