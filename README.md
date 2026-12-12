@@ -17,12 +17,11 @@
 
 ---
 
-Letterpress is the language boundary for notification templates in Elixir. It
-compiles restricted MJML and Liquid source into immutable artifacts during
-authoring, then renders those artifacts in bounded pure-BEAM code during
-delivery. Its CodeMirror 6 language package and Svelte 5 editor use the
-generated backend contract for profile metadata, completion vocabulary, and
-advisory diagnostic codes. Browser feedback never authorizes publication.
+Compile MJML and Liquid notification templates into immutable artifacts in
+Elixir. At delivery time, render those artifacts on the BEAM with each
+recipient's data. The optional CodeMirror 6 and Svelte 5 packages provide
+completions and inline feedback as you write. Use the backend compiler to
+validate a template before publishing it.
 
 ---
 
@@ -38,14 +37,9 @@ def deps do
 end
 ```
 
-Node 22 or newer is required on every authoring node because all profiles use
-the bundled compiler worker for analysis, compilation, formatting, and
-translation operations. Node 22 is the supported floor; local development and
-the full CI lane use Node 24 LTS, while the portability matrix covers both
-releases. Nodes that only render verified artifacts run entirely on the BEAM.
-
-Letterpress is a library application: it does not add processes to your OTP
-tree. On authoring nodes, add the compiler pool to your own supervisor:
+Authoring requires Node 22 or newer for all profiles. Local development uses
+Node 24. Add the bundled compiler's worker pool to your supervision tree on
+each authoring node.
 
 ```elixir
 children = [
@@ -103,11 +97,11 @@ Render every channel atomically from the stored artifact at delivery time:
   })
 ```
 
-Email localization uses the same atomic boundary. Extract channel-aware units
-with the original `:subject` and `:text`, apply provider results with
-`Letterpress.localize/5`, then compile the returned three sources as one locale
-artifact. A missing or structurally invalid unit rejects the complete localized
-result rather than mixing locales between HTML, subject, and plain text.
+For email, pass the original `:subject` and `:text` alongside the MJML body to
+`Letterpress.extract_translation_units/4`. Give the translated units to
+`Letterpress.localize/5` and compile the three returned sources together.
+If any channel has missing or invalid translations, localization fails for
+the whole email. Use `Letterpress.apply_translations/5` for a single source.
 
 See the [quick-start guide](docs/guides/quickstart.md) for the full lifecycle.
 
@@ -142,7 +136,7 @@ cells and checks saved outputs against the current package version.
 ```text
 source + typed schema + profile
   -> analyze
-  -> compile once with the supervised official MJML worker
+  -> compile once with the supervised worker (MJML for email)
   -> persist immutable artifact
   -> render many times in bounded pure-BEAM Liquid
 ```

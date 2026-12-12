@@ -30,7 +30,11 @@ Inspect the implementation behind each affected contract claim:
   values, full source, host paths, or exception dumps.
 - Cross-runtime agreement: generated metadata, UTF-16 ranges, browser rules,
   package exports, and shared fixtures match the backend where modeled.
-  Browser validation does not become publication authority.
+  When positions change, rebuild the worker with `pnpm build:compiler` and
+  check the [shared fixtures](../../../conformance/fixtures.json) in Elixir
+  and CodeMirror. For mixed line endings and emoji, verify the hash of the
+  original bytes, UTF-16 coordinates and the text the editor highlights.
+  The backend decides whether a template can be published.
 - Host ownership: no consumer persistence, tenancy, providers, queues, workflow,
   or private product vocabulary enters the library.
 - Evidence: assertions exercise behavior; Livebook saved outputs and benchmark
