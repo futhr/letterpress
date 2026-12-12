@@ -52,12 +52,9 @@ defmodule Letterpress do
                         subject: [type: :string],
                         text: [type: :string]
                       ]
-  @compile_options @base_options ++
-                     [
-                       subject: [type: :string],
-                       text: [type: :string],
-                       compile_values: [type: {:map, :any, :any}, default: %{}]
-                     ]
+  @compile_options Keyword.merge(@analysis_options,
+                     compile_values: [type: {:map, :any, :any}, default: %{}]
+                   )
 
   @doc """
   Returns the Letterpress version used to stamp new artifacts.
@@ -234,7 +231,10 @@ defmodule Letterpress do
   end
 
   @doc """
-  Applies translations after checking source and placeholder identity.
+  Applies translations to a single source and returns the translated string.
+
+  Use `localize/5` for email with a subject or text alternative. This function
+  also accepts an email body on its own.
 
   `translations` is a JSON object keyed by translation-unit ID. A value may be
   the translated string or an object containing a `"text"` string. Missing
@@ -244,9 +244,7 @@ defmodule Letterpress do
   @spec apply_translations(String.t(), String.t(), map(), map(), keyword()) ::
           {:ok, String.t(), [Diagnostic.t()]} | {:error, [Diagnostic.t()]}
   def apply_translations(profile, source, schema, translations, opts \\ []) do
-    Telemetry.span(:apply_translations, profile_name(profile), input_size(source), fn ->
-      do_apply_translations(profile, source, schema, translations, opts)
-    end)
+    translate(:apply_translations, {profile, source, schema}, translations, opts)
   end
 
   @doc """
@@ -266,9 +264,7 @@ defmodule Letterpress do
            [Diagnostic.t()]}
           | {:error, [Diagnostic.t()]}
   def localize(profile, source, schema, translations, opts \\ []) do
-    Telemetry.span(:localize, profile_name(profile), input_size(source), fn ->
-      do_localize(profile, source, schema, translations, opts)
-    end)
+    translate(:localize, {profile, source, schema}, translations, opts)
   end
 
   @doc """
@@ -422,67 +418,45 @@ defmodule Letterpress do
       else: {:ok, Map.drop(result, ["diagnostics"]), diagnostics}
   end
 
-  defp do_apply_translations(profile, source, schema, translations, opts) do
-    with :ok <- validate_source(source),
-         {:ok, translations} <- normalize_json_map(translations),
-         {:ok, opts} <- validate_options(opts, @base_options),
-         :ok <- Profile.validate(profile),
-         {:ok, normalized_schema} <- Schema.normalize(schema),
-         payload =
-           profile
-           |> compiler_payload(source, normalized_schema, opts)
-           |> Map.put("translations", translations),
-         {:ok, result} <- compiler_request(:apply_translations, payload, opts) do
-      finish_translation(result)
-    else
-      {:error, diagnostics} when is_list(diagnostics) ->
-        {:error, diagnostics}
+  defp translate(operation, {profile, source, schema}, translations, opts) do
+    Telemetry.span(operation, profile_name(profile), input_size(source), fn ->
+      with :ok <- validate_source(source),
+           {:ok, translations} <- normalize_json_map(translations),
+           {:ok, opts} <- validate_options(opts, translation_options(operation)),
+           :ok <- Profile.validate(profile),
+           :ok <- validate_translation_profile(operation, profile),
+           {:ok, normalized_schema} <- Schema.normalize(schema),
+           payload =
+             profile
+             |> compiler_payload(source, normalized_schema, opts)
+             |> Map.put("translations", translations),
+           {:ok, result} <- compiler_request(:apply_translations, payload, opts) do
+        finish_translation(operation, result)
+      else
+        {:error, diagnostics} when is_list(diagnostics) ->
+          {:error, diagnostics}
 
-      {:error, reason} ->
-        {:error, [Diagnostic.system(reason, profile_name(profile), source, opts)]}
-    end
+        {:error, reason} ->
+          {:error, [Diagnostic.system(reason, profile_name(profile), source, opts)]}
+      end
+    end)
   end
 
-  defp do_localize(profile, source, schema, translations, opts) do
-    with :ok <- validate_source(source),
-         {:ok, translations} <- normalize_json_map(translations),
-         {:ok, opts} <- validate_options(opts, @analysis_options),
-         :ok <- Profile.validate(profile),
-         :ok <- validate_localize_profile(profile),
-         {:ok, normalized_schema} <- Schema.normalize(schema),
-         payload =
-           profile
-           |> compiler_payload(source, normalized_schema, opts)
-           |> Map.put("translations", translations),
-         {:ok, result} <- compiler_request(:apply_translations, payload, opts) do
-      finish_localization(result)
-    else
-      {:error, diagnostics} when is_list(diagnostics) ->
-        {:error, diagnostics}
+  defp translation_options(:apply_translations), do: @base_options
+  defp translation_options(:localize), do: @analysis_options
 
-      {:error, reason} ->
-        {:error, [Diagnostic.system(reason, profile_name(profile), source, opts)]}
-    end
-  end
-
-  defp finish_translation(result) do
+  defp finish_translation(operation, result) do
     diagnostics = Diagnostic.from_maps(result["diagnostics"] || [])
 
     if Diagnostic.errors?(diagnostics),
       do: {:error, diagnostics},
-      else: {:ok, result["source"], diagnostics}
+      else: {:ok, translated_source(operation, result), diagnostics}
   end
 
-  defp finish_localization(result) do
-    diagnostics = Diagnostic.from_maps(result["diagnostics"] || [])
+  defp translated_source(:apply_translations, result), do: result["source"]
 
-    if Diagnostic.errors?(diagnostics) do
-      {:error, diagnostics}
-    else
-      {:ok, %{source: result["source"], subject: result["subject"], text: result["text"]},
-       diagnostics}
-    end
-  end
+  defp translated_source(:localize, result),
+    do: %{source: result["source"], subject: result["subject"], text: result["text"]}
 
   defp compiler_request(operation, payload, opts) do
     Compiler.request(operation, payload,
@@ -539,9 +513,10 @@ defmodule Letterpress do
 
   defp validate_compile_channels(_, _), do: :ok
 
-  defp validate_localize_profile("email/mjml-liquid@1"), do: :ok
+  defp validate_translation_profile(:apply_translations, _), do: :ok
+  defp validate_translation_profile(:localize, "email/mjml-liquid@1"), do: :ok
 
-  defp validate_localize_profile(_) do
+  defp validate_translation_profile(:localize, _) do
     {:error,
      [
        Diagnostic.simple(

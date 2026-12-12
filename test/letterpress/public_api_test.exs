@@ -66,9 +66,10 @@ defmodule Letterpress.PublicAPITest do
     assert {:ok, %{"kind" => "email"}} = Letterpress.Profile.fetch("email/mjml-liquid@1")
     assert :error = Letterpress.Profile.fetch("unknown")
 
+    contract = Letterpress.contract()
+    assert contract["artifact_version"] == 1
     assert :ok = Letterpress.Contract.reset()
-    assert Letterpress.Contract.get()["artifact_version"] == 1
-    assert Letterpress.Contract.get()["artifact_version"] == 1
+    assert Letterpress.Contract.get() === contract
   end
 
   test "public authoring calls reject malformed source, profile, options, and JSON input" do

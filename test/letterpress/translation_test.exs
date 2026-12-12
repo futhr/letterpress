@@ -56,7 +56,17 @@ defmodule Letterpress.TranslationTest do
                %{unit["id"] => "Hej {{ name }}"}
              )
 
-    assert translated =~ "Hej {{ name }}"
+    assert translated == String.replace(source, "Hello", "Hej")
+
+    assert {:ok, %{source: ^translated, subject: nil, text: nil}, []} =
+             Letterpress.localize("email/mjml-liquid@1", source, schema, %{
+               unit["id"] => "Hej {{ name }}"
+             })
+
+    assert {:error, [%{code: "LP_OPTIONS_INVALID"}]} =
+             Letterpress.apply_translations("email/mjml-liquid@1", source, schema, %{},
+               subject: "Welcome"
+             )
   end
 
   test "extracts and localizes every email channel atomically" do
@@ -118,7 +128,7 @@ defmodule Letterpress.TranslationTest do
                text: text
              )
 
-    assert localized_source =~ "Hej {{ name }}"
+    assert localized_source == String.replace(source, "Hello", "Hej")
 
     assert {:ok, artifact, []} =
              Letterpress.compile(
@@ -139,17 +149,19 @@ defmodule Letterpress.TranslationTest do
     assert {:ok, encoded} = Letterpress.encode_artifact(artifact)
     assert {:ok, ^artifact} = Letterpress.decode_artifact(encoded)
 
-    assert {:error, diagnostics} =
-             Letterpress.localize(
-               "email/mjml-liquid@1",
-               source,
-               schema,
-               Map.delete(translations, hd(units)["id"]),
-               subject: subject,
-               text: text
-             )
+    for unit <- units do
+      assert {:error, diagnostics} =
+               Letterpress.localize(
+                 "email/mjml-liquid@1",
+                 source,
+                 schema,
+                 Map.delete(translations, unit["id"]),
+                 subject: subject,
+                 text: text
+               )
 
-    assert Enum.any?(diagnostics, &(&1.code == "LP_TRANSLATION_MISSING"))
+      assert Enum.any?(diagnostics, &(&1.code == "LP_TRANSLATION_MISSING"))
+    end
   end
 
   test "identical sibling copy has distinct translation identities" do
