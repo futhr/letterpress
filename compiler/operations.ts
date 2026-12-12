@@ -1997,10 +1997,8 @@ const diagnostic = (
 
 const pointAt = (source: string, offset: number): { line: number; character: number } => {
   const safe = Math.max(0, Math.min(source.length, offset))
-  const prefix = source.slice(0, safe)
-  const line = prefix.split("\n").length - 1
-  const lastNewline = prefix.lastIndexOf("\n")
-  return { line, character: safe - (lastNewline + 1) }
+  const lines = source.slice(0, safe).split(/\r\n?|\n/)
+  return { line: lines.length - 1, character: lines.at(-1)?.length ?? 0 }
 }
 
 const lineRange = (source: string, oneBasedLine: number): Position => {

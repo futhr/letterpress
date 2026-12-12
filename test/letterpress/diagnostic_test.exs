@@ -61,6 +61,23 @@ defmodule Letterpress.DiagnosticTest do
     assert Diagnostic.system(:failure, "unknown", nil, []).source_hash == ""
   end
 
+  test "malformed or reversed endpoints fall back to the document start" do
+    first = %{"line" => 1, "character" => 4}
+
+    for last <- [
+          false,
+          -1,
+          %{"line" => 1, "character" => "6"},
+          %{"line" => 2, "character" => -1},
+          %{"line" => 1, "character" => 2}
+        ] do
+      assert [diagnostic] =
+               Diagnostic.from_maps([%{"range" => %{"start" => first, "end" => last}}])
+
+      assert diagnostic.range == %{start: %{line: 0, character: 0}, end: %{line: 0, character: 0}}
+    end
+  end
+
   test "malformed worker fields receive deterministic defaults" do
     assert [diagnostic] = Diagnostic.from_maps([%{}])
     assert diagnostic.code == "LP_UNKNOWN"

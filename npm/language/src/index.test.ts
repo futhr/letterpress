@@ -13,6 +13,7 @@ import {
   localDiagnostics,
   mapServerDiagnostics,
   type Profile,
+  type ServerDiagnostic,
   type VariableSchema,
 } from "./index.js"
 
@@ -45,6 +46,8 @@ const conformance = JSON.parse(
     source: string
     schema: VariableSchema
     browser_codes: string[]
+    server_range?: ServerDiagnostic["range"]
+    highlight?: string
   }>
 }
 afterEach(() => {
@@ -54,6 +57,7 @@ afterEach(() => {
 describe("Letterpress language contract", () => {
   it("consumes the shared analysis conformance corpus", () => {
     expect(conformance.version).toBe(1)
+    expect(conformance.analysis.length).toBeGreaterThan(0)
     for (const fixture of conformance.analysis) {
       const view = createView(fixture.source, fixture.profile, fixture.schema)
       const codes = localDiagnostics(view, {
@@ -112,6 +116,19 @@ describe("Letterpress language contract", () => {
       expect(localDiagnostics(view, { profile: "text/liquid@1", schema })).toEqual([
         expect.objectContaining({ source: "letterpress · LP_LEGACY_SYNTAX" }),
       ])
+    }
+  })
+
+  it("highlights the expected source for the shared compiler ranges", () => {
+    const fixtures = conformance.analysis.filter((fixture) => fixture.server_range)
+    expect(fixtures.length).toBeGreaterThan(0)
+    for (const fixture of fixtures) {
+      const view = createView(fixture.source, fixture.profile, fixture.schema)
+      const [mapped] = mapServerDiagnostics(view, [
+        serverDiagnostic({ range: fixture.server_range }),
+      ])
+      if (!mapped) throw new Error(fixture.name)
+      expect(view.state.sliceDoc(mapped.from, mapped.to)).toBe(fixture.highlight)
     }
   })
 

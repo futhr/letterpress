@@ -41,11 +41,13 @@ defmodule Letterpress.Diagnostic do
           data: map()
         }
 
+  @document_start %{start: %{line: 0, character: 0}, end: %{line: 0, character: 0}}
+
   @enforce_keys [:code, :message]
   defstruct version: 1,
             source_hash: "",
             document_version: 0,
-            range: %{start: %{line: 0, character: 0}, end: %{line: 0, character: 0}},
+            range: @document_start,
             severity: :error,
             code: nil,
             source: "letterpress",
@@ -93,7 +95,8 @@ defmodule Letterpress.Diagnostic do
   Converts compiler diagnostic maps into `t:t/0` structs.
 
   Only the four known severity strings become atoms. Unknown severities fall
-  back to `:error`, and missing optional fields receive contract defaults.
+  back to `:error`. Missing, malformed or reversed ranges point to the
+  start of the document.
   """
   @spec from_maps([map()]) :: [t()]
   def from_maps(maps) when is_list(maps), do: Enum.map(maps, &from_map/1)
@@ -154,12 +157,22 @@ defmodule Letterpress.Diagnostic do
   defp severity("hint"), do: :hint
   defp severity(_), do: :error
 
-  defp atomize_range(%{"start" => start, "end" => finish}) do
-    %{start: atomize_point(start), end: atomize_point(finish)}
+  defp atomize_range(%{
+         "start" => %{"line" => start_line, "character" => start_char},
+         "end" => %{"line" => end_line, "character" => end_char}
+       }) do
+    if Enum.all?([start_line, start_char, end_line, end_char], &(is_integer(&1) and &1 >= 0)) and
+         {start_line, start_char} <= {end_line, end_char} do
+      %{
+        start: %{line: start_line, character: start_char},
+        end: %{line: end_line, character: end_char}
+      }
+    else
+      @document_start
+    end
   end
 
-  defp atomize_range(_), do: %{start: %{line: 0, character: 0}, end: %{line: 0, character: 0}}
-  defp atomize_point(point), do: %{line: point["line"] || 0, character: point["character"] || 0}
+  defp atomize_range(_), do: @document_start
 
   defp stringify_range(range) do
     %{

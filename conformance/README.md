@@ -10,6 +10,11 @@ Vitest runs the same case through advisory browser diagnostics. Browser checks
 may implement a smaller diagnostic set, but any backend rule they model must
 agree on the stable code.
 
+For a diagnostic location, include `server_range` and `highlight`. ExUnit
+compares the worker's UTF-16 range and source hash with the original input.
+Vitest maps that range into the CodeMirror document and checks the selected
+text. Keep the expected range independent of the mapping implementation.
+
 `pnpm check:conformance` also verifies that:
 
 - source contract fields survive generation;

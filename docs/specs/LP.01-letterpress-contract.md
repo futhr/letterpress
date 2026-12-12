@@ -4,7 +4,7 @@ document_id: "LP.01"
 status: "Accepted for implementation"
 version: 1
 created: "2026-08-30"
-last_updated: "2026-10-23"
+last_updated: "2026-12-12"
 ---
 
 # LP.01 - Letterpress compiler, runtime, and editor contract
@@ -357,7 +357,8 @@ Diagnostics use a versioned LSP-shaped JSON contract:
 ```
 
 Lines and characters are zero-based UTF-16 code units so CodeMirror/LSP
-clients can consume ranges without lossy conversion. Codes and sources are
+clients can consume ranges without lossy conversion. LF, CR and CRLF each
+count as one line break. The source hash covers the original bytes. Codes and sources are
 stable; prose may improve in minor releases. Severity is `error`, `warning`,
 `information`, or `hint`. Diagnostics never contain variable values, full
 source, credentials, host paths, or exception dumps.

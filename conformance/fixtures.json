@@ -2,6 +2,19 @@
   "version": 1,
   "analysis": [
     {
+      "name": "mixed line breaks and UTF-16 diagnostic columns",
+      "profile": "text/liquid@1",
+      "source": "one\r\ntwo\nthree\r😀 hello {{ missing }}",
+      "schema": { "version": 1, "variables": {} },
+      "backend_codes": ["LP_SCHEMA_UNDECLARED_VARIABLE"],
+      "browser_codes": ["LP_SCHEMA_UNDECLARED_VARIABLE"],
+      "server_range": {
+        "start": { "line": 3, "character": 9 },
+        "end": { "line": 3, "character": 22 }
+      },
+      "highlight": "{{ missing }}"
+    },
+    {
       "name": "valid rich email",
       "profile": "email/mjml-liquid@1",
       "source": "<mjml lang=\"en\"><mj-body><mj-section><mj-column><mj-text>Hello <strong>{{ name }}</strong> <a href=\"{{ action_url }}\" data-track=\"primary\">Open</a></mj-text></mj-column></mj-section></mj-body></mjml>",
