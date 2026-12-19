@@ -52,6 +52,30 @@ describe("compiler operation ownership", () => {
     }
   })
 
+  test("inlines a child selector without changing the delivery expression", async () => {
+    const result = await dispatch({
+      id: "inline-css",
+      operation: "compile",
+      payload: {
+        profile: "email/mjml-liquid@1",
+        source: `<mjml>
+          <mj-head><mj-style inline="inline">.greeting > div { color: #123456 !important; }</mj-style></mj-head>
+          <mj-body><mj-section><mj-column>
+            <mj-text css-class="greeting">Hello {{ name }}</mj-text>
+          </mj-column></mj-section></mj-body>
+        </mjml>`,
+        schema: { version: 1, variables: { name: { type: "string", context: "text" } } },
+      },
+    })
+
+    expect(result.diagnostics).toEqual([])
+    expect(result.compiled).toMatchObject({
+      html: expect.stringMatching(
+        /<div style="[^"]*color: #123456;[^"]*">Hello {{ name \| letterpress_escape: "html_text" }}/,
+      ),
+    })
+  })
+
   test("compiles all email channels without changing inputs or earlier results", async () => {
     const request = freeze({
       id: "email",
