@@ -310,7 +310,9 @@ templates are not artifacts.
 - Only profile filters and tags are registered.
 - Filesystem and include/render loaders are blank.
 - Every compiler-restored output ends with the internal context filter.
-- HTML text and attribute contexts use the appropriate escaping.
+- Both HTML contexts escape `&`, `<` and `>`. Attributes also escape both
+  quotes. Escape each input byte once. A literal `&lt;` in a value must
+  still read as `&lt;` after the recipient's HTML parser decodes it.
 - URL context parses and validates the scheme before attribute escaping.
 - Subject context rejects CR, LF, NUL, and configured size overflow.
 - CSS and color contexts are compile-only and validated before MJML compilation.
@@ -321,7 +323,10 @@ templates are not artifacts.
   than partial output.
 
 Artifact validation, value normalization, default application, and channel
-rendering belong to that isolated operation. Input budgets apply to both caller
+rendering belong to that isolated operation. Count bytes after escaping,
+separately for each channel. A channel at the limit fits. One extra byte
+fails the whole render. Check the complete subject against its own rules
+before applying the channel limit. Input budgets apply to both caller
 values and effective values after nested defaults. Process heap limits are BEAM
 heap controls, not guarantees about total VM resident memory or input transfer
 cost. Timeout cleanup must not leave a late result in the caller's mailbox.
@@ -524,7 +529,7 @@ undeclared variables, forbidden filters, context mismatches, malformed Liquid,
 and loop-local scope. A browser package may implement a smaller advisory set,
 but any rule it models must agree with the backend diagnostic code.
 
-Owning unit suites provide the rest of the current proof:
+The following checks cover behavior outside the shared corpus:
 
 - compiler tests cover official MJML output, email channels, discovery,
   formatting, worker recovery, named pools, frame limits, and timeouts;
@@ -532,6 +537,14 @@ Owning unit suites provide the rest of the current proof:
   and the modeled `mj-title` duplication;
 - schema, artifact, renderer, translation, diagnostic, telemetry, and JSON
   tests cover their public boundaries and failure modes;
+- LazyHTML parses rendered HTML fragments and complete MJML documents. Tests
+  compare the tree, text, attributes, and link destinations with the inputs;
+- Lean checks a byte model of both HTML contexts. For any input and suffix,
+  decoding the escaped input followed by the suffix recovers that input
+  followed by the decoded suffix. The model also checks the delimiters and
+  bounds the expansion to six bytes per byte. CI compares the actual filter
+  against this model on all bytes and byte pairs. The theorem covers the
+  model. It does not certify the BEAM or the compiler's choice of context;
 - one StreamData property checks that map insertion order cannot change
   canonical JSON bytes;
 - Vitest covers mixed parsing, completion, local and mapped diagnostics,
@@ -549,6 +562,16 @@ the exact installed OTP and Elixir versions reported by `setup-beam`. A patch
 change in either runtime invalidates those caches. Workflow regressions probe
 both changes independently; hosted CI remains the proof of execution across
 the supported runtime matrix.
+
+### Reproducing the HTML proof
+
+From a checkout with the development dependencies installed, put Lean 4.36.0
+on the path and run `mix run verification/check.exs` with Elixir 1.20.
+The script checks `Escape.roundTrip`, compares the compiled Elixir filter
+with Lean's output, and sends the theorem to five independent checkers.
+Run `mix test test/letterpress/renderer/html_test.exs` for the separate
+[LazyHTML](https://hexdocs.pm/lazy_html/LazyHTML.html) parser checks.
+Neither tool runs during delivery.
 
 ## 15. Release model
 
