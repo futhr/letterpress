@@ -44,32 +44,45 @@ defmodule Letterpress.Bench do
     loop_artifact = compile!("text/liquid@1", loop_source, loop_schema)
     loop_values = %{"items" => List.duplicate("item", 100)}
 
+    plain = String.duplicate("Café au lait. ", 4096)
+    sparse = plain <> "&"
+    quoted = String.duplicate("A & B <C> 'D' \"E\"", 4096)
+
     email_source = email_source()
     email_schema = email_schema()
     email_options = email_options()
     email_artifact = compile!("email/mjml-liquid@1", email_source, email_schema, email_options)
 
     %{
+      "escape HTML attribute, plain" => fn ->
+        {:ok, _} = Letterpress.Renderer.Filters.escape(plain, "html_attribute")
+      end,
+      "escape HTML attribute, trailing ampersand" => fn ->
+        {:ok, _} = Letterpress.Renderer.Filters.escape(sparse, "html_attribute")
+      end,
+      "escape HTML attribute, quoted" => fn ->
+        {:ok, _} = Letterpress.Renderer.Filters.escape(quoted, "html_attribute")
+      end,
       "render text scalar" => fn ->
-        Letterpress.render(text_artifact, %{"name" => "Taylor"})
+        {:ok, _} = Letterpress.render(text_artifact, %{"name" => "Taylor"})
       end,
       "render text 100-item loop" => fn ->
-        Letterpress.render(loop_artifact, loop_values)
+        {:ok, _} = Letterpress.render(loop_artifact, loop_values)
       end,
       "render email channels" => fn ->
-        Letterpress.render(email_artifact, email_values())
+        {:ok, _} = Letterpress.render(email_artifact, email_values())
       end,
       "encode artifact" => fn ->
-        Letterpress.encode_artifact(text_artifact)
+        {:ok, _} = Letterpress.encode_artifact(text_artifact)
       end,
       "decode artifact" => fn ->
-        Letterpress.decode_artifact(text_json)
+        {:ok, _} = Letterpress.decode_artifact(text_json)
       end,
       "compile text" => fn ->
-        Letterpress.compile("text/liquid@1", text_source, text_schema)
+        compile!("text/liquid@1", text_source, text_schema)
       end,
       "compile MJML email" => fn ->
-        Letterpress.compile("email/mjml-liquid@1", email_source, email_schema, email_options)
+        compile!("email/mjml-liquid@1", email_source, email_schema, email_options)
       end
     }
   end

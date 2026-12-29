@@ -1,6 +1,6 @@
 Benchmark
 
-Smoke run for scenario and documentation verification. Run `mix bench` for stable local measurements.
+Stable local run of Letterpress rendering, artifact, and compiler boundaries.
 
 ## System
 
@@ -12,19 +12,19 @@ Benchmark suite executing on the following system:
     <td>macOS</td>
   </tr><tr>
     <th style="white-space: nowrap">CPU Information</th>
-    <td style="white-space: nowrap">Apple M4 Max</td>
+    <td style="white-space: nowrap">Apple M5 Pro</td>
   </tr><tr>
     <th style="white-space: nowrap">Number of Available Cores</th>
-    <td style="white-space: nowrap">16</td>
+    <td style="white-space: nowrap">4</td>
   </tr><tr>
     <th style="white-space: nowrap">Available Memory</th>
-    <td style="white-space: nowrap">128 GB</td>
+    <td style="white-space: nowrap">48 GB</td>
   </tr><tr>
     <th style="white-space: nowrap">Elixir Version</th>
-    <td style="white-space: nowrap">1.20.2</td>
+    <td style="white-space: nowrap">1.20.4</td>
   </tr><tr>
     <th style="white-space: nowrap">Erlang Version</th>
-    <td style="white-space: nowrap">28.5</td>
+    <td style="white-space: nowrap">29.0.4</td>
   </tr>
 </table>
 
@@ -35,13 +35,13 @@ Benchmark suite executing with the following configuration:
 <table style="width: 1%">
   <tr>
     <th style="width: 1%">:time</th>
-    <td style="white-space: nowrap">10 ms</td>
+    <td style="white-space: nowrap">5 s</td>
   </tr><tr>
     <th>:parallel</th>
     <td style="white-space: nowrap">1</td>
   </tr><tr>
     <th>:warmup</th>
-    <td style="white-space: nowrap">0 ns</td>
+    <td style="white-space: nowrap">2 s</td>
   </tr>
 </table>
 
@@ -62,66 +62,93 @@ Run Time
   </tr>
 
   <tr>
-    <td style="white-space: nowrap">encode artifact</td>
-    <td style="white-space: nowrap; text-align: right">43.62 K</td>
-    <td style="white-space: nowrap; text-align: right">22.93 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">&plusmn;28.93%</td>
-    <td style="white-space: nowrap; text-align: right">21.88 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">54.15 &micro;s</td>
+    <td style="white-space: nowrap">escape HTML attribute, plain</td>
+    <td style="white-space: nowrap; text-align: right">158.94 K</td>
+    <td style="white-space: nowrap; text-align: right">6.29 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;165.57%</td>
+    <td style="white-space: nowrap; text-align: right">5.50 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">23.92 &micro;s</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">escape HTML attribute, trailing ampersand</td>
+    <td style="white-space: nowrap; text-align: right">54.44 K</td>
+    <td style="white-space: nowrap; text-align: right">18.37 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;1160.10%</td>
+    <td style="white-space: nowrap; text-align: right">15.46 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">30.67 &micro;s</td>
   </tr>
 
   <tr>
     <td style="white-space: nowrap">decode artifact</td>
-    <td style="white-space: nowrap; text-align: right">27.29 K</td>
-    <td style="white-space: nowrap; text-align: right">36.64 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">&plusmn;9.68%</td>
-    <td style="white-space: nowrap; text-align: right">35.75 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">51.18 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">22.96 K</td>
+    <td style="white-space: nowrap; text-align: right">43.56 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;264.32%</td>
+    <td style="white-space: nowrap; text-align: right">40.96 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">92.10 &micro;s</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">encode artifact</td>
+    <td style="white-space: nowrap; text-align: right">17.15 K</td>
+    <td style="white-space: nowrap; text-align: right">58.32 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;541.13%</td>
+    <td style="white-space: nowrap; text-align: right">48.96 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">127.00 &micro;s</td>
   </tr>
 
   <tr>
     <td style="white-space: nowrap">render text scalar</td>
-    <td style="white-space: nowrap; text-align: right">19.70 K</td>
-    <td style="white-space: nowrap; text-align: right">50.77 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">&plusmn;11.89%</td>
-    <td style="white-space: nowrap; text-align: right">49.13 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">76.74 &micro;s</td>
-  </tr>
-
-  <tr>
-    <td style="white-space: nowrap">render text 100-item loop</td>
-    <td style="white-space: nowrap; text-align: right">3.20 K</td>
-    <td style="white-space: nowrap; text-align: right">312.70 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">&plusmn;270.84%</td>
-    <td style="white-space: nowrap; text-align: right">121.92 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">4934.63 &micro;s</td>
-  </tr>
-
-  <tr>
-    <td style="white-space: nowrap">compile text</td>
-    <td style="white-space: nowrap; text-align: right">0.198 K</td>
-    <td style="white-space: nowrap; text-align: right">5056.94 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">&plusmn;5.22%</td>
-    <td style="white-space: nowrap; text-align: right">5056.94 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">5243.63 &micro;s</td>
-  </tr>
-
-  <tr>
-    <td style="white-space: nowrap">compile MJML email</td>
-    <td style="white-space: nowrap; text-align: right">0.149 K</td>
-    <td style="white-space: nowrap; text-align: right">6704.06 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">&plusmn;4.30%</td>
-    <td style="white-space: nowrap; text-align: right">6704.06 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">6908.04 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">11.95 K</td>
+    <td style="white-space: nowrap; text-align: right">83.67 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;81.93%</td>
+    <td style="white-space: nowrap; text-align: right">74 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">238.75 &micro;s</td>
   </tr>
 
   <tr>
     <td style="white-space: nowrap">render email channels</td>
-    <td style="white-space: nowrap; text-align: right">0.0536 K</td>
-    <td style="white-space: nowrap; text-align: right">18671.33 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">&plusmn;0.00%</td>
-    <td style="white-space: nowrap; text-align: right">18671.33 &micro;s</td>
-    <td style="white-space: nowrap; text-align: right">18671.33 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">4.96 K</td>
+    <td style="white-space: nowrap; text-align: right">201.65 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;29.90%</td>
+    <td style="white-space: nowrap; text-align: right">188.21 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">371.89 &micro;s</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">render text 100-item loop</td>
+    <td style="white-space: nowrap; text-align: right">3.29 K</td>
+    <td style="white-space: nowrap; text-align: right">304.30 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;315.93%</td>
+    <td style="white-space: nowrap; text-align: right">213 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">1689.38 &micro;s</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">escape HTML attribute, quoted</td>
+    <td style="white-space: nowrap; text-align: right">2.75 K</td>
+    <td style="white-space: nowrap; text-align: right">363.18 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;190.00%</td>
+    <td style="white-space: nowrap; text-align: right">327.29 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">515.40 &micro;s</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">compile text</td>
+    <td style="white-space: nowrap; text-align: right">0.0760 K</td>
+    <td style="white-space: nowrap; text-align: right">13165.65 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;63.77%</td>
+    <td style="white-space: nowrap; text-align: right">9820.33 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">59166.71 &micro;s</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">compile MJML email</td>
+    <td style="white-space: nowrap; text-align: right">0.0622 K</td>
+    <td style="white-space: nowrap; text-align: right">16066.53 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">&plusmn;57.26%</td>
+    <td style="white-space: nowrap; text-align: right">14491.02 &micro;s</td>
+    <td style="white-space: nowrap; text-align: right">58697.82 &micro;s</td>
   </tr>
 
 </table>
@@ -135,45 +162,125 @@ Run Time Comparison
     <th style="text-align: right">IPS</th>
     <th style="text-align: right">Slower</th>
   <tr>
-    <td style="white-space: nowrap">encode artifact</td>
-    <td style="white-space: nowrap;text-align: right">43.62 K</td>
+    <td style="white-space: nowrap">escape HTML attribute, plain</td>
+    <td style="white-space: nowrap;text-align: right">158.94 K</td>
     <td>&nbsp;</td>
   </tr>
 
   <tr>
+    <td style="white-space: nowrap">escape HTML attribute, trailing ampersand</td>
+    <td style="white-space: nowrap; text-align: right">54.44 K</td>
+    <td style="white-space: nowrap; text-align: right">2.92x</td>
+  </tr>
+
+  <tr>
     <td style="white-space: nowrap">decode artifact</td>
-    <td style="white-space: nowrap; text-align: right">27.29 K</td>
-    <td style="white-space: nowrap; text-align: right">1.6x</td>
+    <td style="white-space: nowrap; text-align: right">22.96 K</td>
+    <td style="white-space: nowrap; text-align: right">6.92x</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">encode artifact</td>
+    <td style="white-space: nowrap; text-align: right">17.15 K</td>
+    <td style="white-space: nowrap; text-align: right">9.27x</td>
   </tr>
 
   <tr>
     <td style="white-space: nowrap">render text scalar</td>
-    <td style="white-space: nowrap; text-align: right">19.70 K</td>
-    <td style="white-space: nowrap; text-align: right">2.21x</td>
-  </tr>
-
-  <tr>
-    <td style="white-space: nowrap">render text 100-item loop</td>
-    <td style="white-space: nowrap; text-align: right">3.20 K</td>
-    <td style="white-space: nowrap; text-align: right">13.64x</td>
-  </tr>
-
-  <tr>
-    <td style="white-space: nowrap">compile text</td>
-    <td style="white-space: nowrap; text-align: right">0.198 K</td>
-    <td style="white-space: nowrap; text-align: right">220.56x</td>
-  </tr>
-
-  <tr>
-    <td style="white-space: nowrap">compile MJML email</td>
-    <td style="white-space: nowrap; text-align: right">0.149 K</td>
-    <td style="white-space: nowrap; text-align: right">292.4x</td>
+    <td style="white-space: nowrap; text-align: right">11.95 K</td>
+    <td style="white-space: nowrap; text-align: right">13.3x</td>
   </tr>
 
   <tr>
     <td style="white-space: nowrap">render email channels</td>
-    <td style="white-space: nowrap; text-align: right">0.0536 K</td>
-    <td style="white-space: nowrap; text-align: right">814.35x</td>
+    <td style="white-space: nowrap; text-align: right">4.96 K</td>
+    <td style="white-space: nowrap; text-align: right">32.05x</td>
   </tr>
 
+  <tr>
+    <td style="white-space: nowrap">render text 100-item loop</td>
+    <td style="white-space: nowrap; text-align: right">3.29 K</td>
+    <td style="white-space: nowrap; text-align: right">48.36x</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">escape HTML attribute, quoted</td>
+    <td style="white-space: nowrap; text-align: right">2.75 K</td>
+    <td style="white-space: nowrap; text-align: right">57.72x</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">compile text</td>
+    <td style="white-space: nowrap; text-align: right">0.0760 K</td>
+    <td style="white-space: nowrap; text-align: right">2092.5x</td>
+  </tr>
+
+  <tr>
+    <td style="white-space: nowrap">compile MJML email</td>
+    <td style="white-space: nowrap; text-align: right">0.0622 K</td>
+    <td style="white-space: nowrap; text-align: right">2553.55x</td>
+  </tr>
+
+</table>
+
+
+
+Memory Usage
+
+<table style="width: 1%">
+  <tr>
+    <th>Name</th>
+    <th style="text-align: right">Average</th>
+    <th style="text-align: right">Factor</th>
+  </tr>
+  <tr>
+    <td style="white-space: nowrap">escape HTML attribute, plain</td>
+    <td style="white-space: nowrap">0.0859 KB</td>
+    <td>&nbsp;</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">escape HTML attribute, trailing ampersand</td>
+    <td style="white-space: nowrap">4.84 KB</td>
+    <td>56.36x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">decode artifact</td>
+    <td style="white-space: nowrap">70.40 KB</td>
+    <td>819.18x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">encode artifact</td>
+    <td style="white-space: nowrap">85.03 KB</td>
+    <td>989.45x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">render text scalar</td>
+    <td style="white-space: nowrap">13.16 KB</td>
+    <td>153.09x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">render email channels</td>
+    <td style="white-space: nowrap">13.31 KB</td>
+    <td>154.91x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">render text 100-item loop</td>
+    <td style="white-space: nowrap">13.19 KB</td>
+    <td>153.45x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">escape HTML attribute, quoted</td>
+    <td style="white-space: nowrap">1.75 KB</td>
+    <td>20.36x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">compile text</td>
+    <td style="white-space: nowrap">192.11 KB</td>
+    <td>2235.45x</td>
+  </tr>
+    <tr>
+    <td style="white-space: nowrap">compile MJML email</td>
+    <td style="white-space: nowrap">388.90 KB</td>
+    <td>4525.36x</td>
+  </tr>
 </table>

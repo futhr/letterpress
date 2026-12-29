@@ -3,6 +3,7 @@
 The suite measures Letterpress-owned boundaries:
 
 - pure-BEAM text and email rendering;
+- HTML attribute escaping for plain text, one trailing ampersand and frequent delimiters;
 - bounded Liquid iteration;
 - canonical artifact encoding and verified decoding;
 - text-profile analysis/compilation through the worker;
@@ -19,6 +20,11 @@ Run a short harness and documentation check:
 ```bash
 mix bench.smoke
 ```
+
+Benchee measures the calling process. For isolated renders and external
+compiler calls, the memory column excludes allocations in the render process
+and the Node worker. The three attribute cases run directly in the measured
+process.
 
 Both commands write `bench/output/benchmarks.md`. The checked-in report names
 its run mode and machine. Smoke values prove that scenarios execute and the
