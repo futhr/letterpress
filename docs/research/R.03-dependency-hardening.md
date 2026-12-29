@@ -1,7 +1,7 @@
 # R.03 - Dependency hardening
 
 Status: adopted with a deferred toolchain migration
-Last reviewed: 2026-10-23
+Last reviewed: 2026-12-29
 
 ## Question
 
@@ -67,3 +67,27 @@ exclusions, or weaker checks are introduced for these deferrals.
 The repository quality gate owns dependency audits, generated contract checks,
 and regression coverage. A clean audit reports known advisories at the time
 of execution; it does not establish that dependencies have no vulnerabilities.
+
+## December 2026 review
+
+The worker includes parsers that MJML brings in indirectly. The old lockfile
+selected domutils 2 and 3 and parse5 7.3.0. The workspace now selects
+domutils 4.1.2 and replaces the affected parse5 7 range with 8.1.1. Other
+major versions of parse5 stay on their original dependency paths. See the
+[domutils advisory](https://github.com/advisories/GHSA-42h4-gpjh-8xhf)
+and the [parse5 advisory](https://github.com/advisories/GHSA-wp8c-jm64-5g84).
+Cheerio Select and css-select still use `isTag` on their DOM adapter.
+[domutils 4](https://github.com/fb55/domutils/releases/tag/v4.0.0) dropped
+the re-export. Without it, MJML rejects inline CSS such as `.greeting > div`.
+A [pnpm patch](https://pnpm.io/cli/patch) re-exports `isTag` from the installed
+domhandler in both the module and its type declarations. Remove it once
+the selectors no longer need the old export. The compiler tests exercise
+the selector in TypeScript and through the bundled worker.
+
+One optional peer warning remains. MJML core 5.4.1 requires cssnano 7,
+while htmlnano 3.3.1 declares an optional peer on cssnano 8. Letterpress
+passes `minify: false` to MJML. Revisit this before enabling minification.
+The lockfile no longer includes deepmerge. The audit runs without exceptions.
+
+Mint 1.12.2 addresses [the HTTP body advisory](https://github.com/elixir-mint/mint/security/advisories/GHSA-342q-p7p7-qqcm)
+in the development toolchain. Delivery still runs on the BEAM without Node.

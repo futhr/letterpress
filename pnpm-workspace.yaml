@@ -12,7 +12,9 @@ overrides:
   mjml-cli>glob: ^14.0.6
   mjml-cli>minimatch: ^11.0.8
   editorconfig>minimatch: ^11.0.8
+  # MJML pulls in older versions via Cheerio, CSS selectors and HTML parsers.
+  "domutils@<4.1.0": 4.1.2
+  "parse5@>=7.0.0 <8.1.1": 8.1.1
 
-auditConfig:
-  ignoreGhsas:
-    - GHSA-gcqx-w48m-w2h4
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
