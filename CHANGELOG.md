@@ -5,6 +5,31 @@ See [Conventional Commits](Https://conventionalcommits.org) for commit guideline
 
 <!-- changelog -->
 
+## [v0.1.6](https://github.com/futhr/letterpress/compare/v0.1.5...v0.1.6) (2026-12-29)
+
+
+
+
+### Bug Fixes:
+
+* renderer: bound HTML escaping and check sizes before joining by Tobias Bohwalli
+
+* compiler: rebuild MJML with patched DOM and HTML parsers by Tobias Bohwalli
+
+* compiler: update CSS selector parsing and refresh audited Hex dependencies by futhr
+
+* diagnostics: align mixed line endings with CodeMirror ranges by futhr
+
+* build: invalidate only cached tooling dependencies by Tobias Bohwalli
+
+* ci: make the ExCoveralls patch portable to GNU patch by Tobias Bohwalli
+
+* ci: backport warning fixes for development dependencies by Tobias Bohwalli
+
+* deps: adapt Solid loop parsing and patch compiler dependencies by Tobias Bohwalli
+
+* deps: update vulnerable Undici dependencies by Tobias Bohwalli
+
 ## [v0.1.5](https://github.com/futhr/letterpress/compare/v0.1.4...v0.1.5) (2026-10-23)
 
 
