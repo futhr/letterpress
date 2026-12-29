@@ -84,21 +84,56 @@ defmodule Letterpress.Renderer.Filters do
     Process.get(:letterpress_allowed_url_schemes, @default_allowed_url_schemes)
   end
 
-  defp html_escape(value, attribute?) do
-    escaped =
-      value
-      |> String.replace("&", "&amp;")
-      |> String.replace("<", "&lt;")
-      |> String.replace(">", "&gt;")
+  # Binary searches are faster on long passages. The byte loop avoids
+  # allocating a match list for every delimiter in punctuation-heavy text.
+  @text_delimiters ["&", "<", ">"]
+  @attribute_delimiters @text_delimiters ++ ["\"", "'"]
+  @block_bytes 16_384
+  @sample_bytes 128
 
-    if attribute? do
-      escaped
-      |> String.replace("\"", "&quot;")
-      |> String.replace("'", "&#39;")
+  defp html_escape(value, attr) when byte_size(value) <= @sample_bytes,
+    do: encode(value, attr, "")
+
+  defp html_escape(value, attr) do
+    delimiters = if attr, do: @attribute_delimiters, else: @text_delimiters
+
+    if Enum.any?(delimiters, &String.contains?(value, &1)) do
+      escape_blocks(value, attr, delimiters, "")
     else
-      escaped
+      value
     end
   end
+
+  # Bound the match lists even if a plain prefix is followed by all quotes.
+  defp escape_blocks(<<>>, _, _, acc), do: acc
+
+  defp escape_blocks(value, attr, delimiters, acc) do
+    size = min(byte_size(value), @block_bytes)
+    <<block::binary-size(^size), rest::binary>> = value
+    escaped = escape_block(block, attr, delimiters)
+    escape_blocks(rest, attr, delimiters, <<acc::binary, escaped::binary>>)
+  end
+
+  defp escape_block(block, attr, delimiters) do
+    sample = binary_part(block, 0, min(byte_size(block), @sample_bytes))
+
+    if byte_size(encode(sample, attr, "")) >= @sample_bytes + 32 do
+      encode(block, attr, "")
+    else
+      # Ampersands come first so later entities survive unchanged.
+      Enum.reduce(delimiters, block, fn char, acc ->
+        String.replace(acc, char, encode(char, attr, ""))
+      end)
+    end
+  end
+
+  defp encode(<<>>, _, acc), do: acc
+  defp encode(<<?&, rest::binary>>, attr, acc), do: encode(rest, attr, <<acc::binary, "&amp;">>)
+  defp encode(<<?<, rest::binary>>, attr, acc), do: encode(rest, attr, <<acc::binary, "&lt;">>)
+  defp encode(<<?>, rest::binary>>, attr, acc), do: encode(rest, attr, <<acc::binary, "&gt;">>)
+  defp encode(<<?", rest::binary>>, true, acc), do: encode(rest, true, <<acc::binary, "&quot;">>)
+  defp encode(<<?', rest::binary>>, true, acc), do: encode(rest, true, <<acc::binary, "&#39;">>)
+  defp encode(<<byte, rest::binary>>, attr, acc), do: encode(rest, attr, <<acc::binary, byte>>)
 
   defp to_text(value) when is_binary(value), do: value
 

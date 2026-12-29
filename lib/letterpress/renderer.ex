@@ -213,7 +213,7 @@ defmodule Letterpress.Renderer do
   end
 
   defp reduce_rendered_channel({:ok, output}, :subject, acc, opts) do
-    case Filters.escape(output, "subject") do
+    case Filters.escape(IO.iodata_to_binary(output), "subject") do
       {:ok, subject} -> store_rendered_channel(subject, :subject, acc, opts)
       :error -> {:halt, {:error, {:liquid_errors, []}}}
     end
@@ -226,7 +226,7 @@ defmodule Letterpress.Renderer do
 
   defp store_rendered_channel(output, channel, acc, opts) do
     if within_output_limit?(output, opts),
-      do: {:cont, {:ok, Map.put(acc, channel, output)}},
+      do: {:cont, {:ok, Map.put(acc, channel, IO.iodata_to_binary(output))}},
       else: {:halt, {:error, :render_output_too_large}}
   end
 
@@ -243,7 +243,7 @@ defmodule Letterpress.Renderer do
                strict_filters: true,
                custom_filters: &Filters.apply/2
              ) do
-        {:ok, IO.iodata_to_binary(output)}
+        {:ok, output}
       else
         {:ok, _, errors} -> {:error, {:liquid_errors, errors}}
         {:error, errors, _} -> {:error, {:liquid_errors, errors}}
@@ -324,7 +324,7 @@ defmodule Letterpress.Renderer do
   defp continue_inspection(error), do: {:halt, error}
 
   defp within_output_limit?(output, opts) do
-    byte_size(output) <= Keyword.fetch!(opts, :max_output_bytes)
+    IO.iodata_length(output) <= Keyword.fetch!(opts, :max_output_bytes)
   end
 
   defp value_at(values, path) do
