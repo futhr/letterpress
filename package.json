@@ -42,7 +42,7 @@
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "publint": "^0.3.25",
-    "svelte": "^5.60.2",
+    "svelte": "^5.63.1",
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
     "vite": "^8.4.1",
